@@ -102,6 +102,7 @@ class EditorActivity : ComponentActivity(), Live.Source {
     private val jx = OneEuroFilter.forPenPosition(); private val jy = OneEuroFilter.forPenPosition(); private val jp = OneEuroFilter.forPressure()
     /** Last drawing tool (pen or highlighter): tapping a colour from the eraser/lasso goes back to it. */
     private var lastInkTool = Tool.PEN
+    private var addPageButton: View? = null
 
     // ---- shapes ----
     private var shapeKind = ShapeKind.RECTANGLE
@@ -1193,6 +1194,7 @@ class EditorActivity : ComponentActivity(), Live.Source {
     }
 
     private fun updatePageNav() {
+        addPageButton?.visibility = if (meta.paged) View.VISIBLE else View.GONE
         if (!::pageNav.isInitialized) return
         val pages = if (meta.paged) Pages.pages(scene) else emptyList()
         pageNav.visibility = if (pages.isEmpty()) View.GONE else View.VISIBLE
@@ -1630,7 +1632,8 @@ class EditorActivity : ComponentActivity(), Live.Source {
             setOnClickListener { renameNote() }
         }
         bar.addView(titleView, LinearLayout.LayoutParams(0, -2, 1f))
-        bar.addView(iconButton(Icon.PAGES, "Add page") { if (!meta.paged) meta = meta.copy(paged = true); addPage(goTo = true) })
+        // pages only exist in page notes: turning a whiteboard into pages would put sheets under (and cut across) its drawing
+        addPageButton = iconButton(Icon.PAGES, "Add page") { if (meta.paged) addPage(goTo = true) }.also { bar.addView(it) }
         bar.addView(iconButton(Icon.PDF, "Insert PDF") { pickPdf.launch(arrayOf("application/pdf")) })
         bar.addView(iconButton(Icon.EXPORT, "Export as PDF") { exportPdf.launch(titleView.text.toString() + ".pdf") })
         liveButton = iconButton(Icon.LIVE, "Live") { showLivePanel() }.also { bar.addView(it) }
@@ -1736,7 +1739,7 @@ class EditorActivity : ComponentActivity(), Live.Source {
                 menu.add("Add page")
                 menu.add(if (meta.direction == PageDirection.VERTICAL) "Scroll pages horizontally" else "Scroll pages vertically")
                 menu.add(if (meta.orientation == PageOrientation.PORTRAIT) "New pages: landscape" else "New pages: portrait")
-            } else menu.add("Add A4 pages to this note")
+            }
             menu.add(if (fullscreen) "Exit fullscreen" else "Fullscreen")
             menu.add("Insert PDF…")
             menu.add("Export as PDF…")
@@ -1754,7 +1757,6 @@ class EditorActivity : ComponentActivity(), Live.Source {
                     t == "Light" -> { Ui.setThemeSetting(this@EditorActivity, "light"); saveNow(); recreate() }
                     t == "Dark" -> { Ui.setThemeSetting(this@EditorActivity, "dark"); saveNow(); recreate() }
                     t == "Add page" -> addPage(goTo = true)
-                    t == "Add A4 pages to this note" -> { meta = meta.copy(paged = true); addPage(goTo = true) }
                     t == "Scroll pages horizontally" -> setDirection(PageDirection.HORIZONTAL)
                     t == "Scroll pages vertically" -> setDirection(PageDirection.VERTICAL)
                     t == "New pages: landscape" -> { meta = meta.copy(orientation = PageOrientation.LANDSCAPE); metaChanged() }

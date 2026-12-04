@@ -205,6 +205,17 @@ class EditorDeviceTest {
         s.close()
     }
 
+    /** A whiteboard note can't be turned into pages: no Add page button, no menu entry for it. */
+    @Test fun whiteboardOffersNoPages() {
+        val s = launch(note(ExcalidrawScene.empty().toJson(), "board"))
+        SystemClock.sleep(500)
+        assertNull("no Add page button", device.findObject(By.desc("Add page")))
+        device.findObject(By.desc("More")).click(); SystemClock.sleep(500)
+        assertNull("no menu entry to add pages", device.findObject(By.textContains("pages to this note")))
+        device.pressBack()
+        s.close()
+    }
+
     /** Holding the side button still opens the select/paste menu instead of erasing. */
     @Test fun buttonHoldOpensMenu() {
         val s = launch(note(ExcalidrawScene.empty().toJson(), "menu"))
