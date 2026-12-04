@@ -99,6 +99,9 @@ class ShapesTest {
         assertNotNull(g); g!!
         assertEquals(302.0, g.yAt(200.0), 2.5)
         assertNull("too few strokes", WritingGuide.baseline(strokes.take(3), maxLetter = 80.0))
+        val slanted = (0 until 10).map { i -> val b = 300.0 + i * 4; WritingGuide.Stroke(100.0 + i * 25, b - 20, 118.0 + i * 25, b) }
+        val sg = WritingGuide.baseline(slanted, maxLetter = 80.0)!!
+        assertEquals("the guide is always level", sg.yAt(100.0), sg.yAt(800.0), 0.0)
         val drawing = strokes + WritingGuide.Stroke(100.0, 100.0, 400.0, 260.0)
         assertNull("a big drawing isn't text", WritingGuide.baseline(drawing, maxLetter = 80.0))
         val newLine = strokes + (0 until 2).map { WritingGuide.Stroke(100.0 + it * 25, 340.0, 118.0 + it * 25, 360.0) }

@@ -1631,7 +1631,6 @@ class EditorActivity : ComponentActivity(), Live.Source {
         }
         bar.addView(titleView, LinearLayout.LayoutParams(0, -2, 1f))
         bar.addView(iconButton(Icon.PAGES, "Add page") { if (!meta.paged) meta = meta.copy(paged = true); addPage(goTo = true) })
-        bar.addView(iconButton(Icon.FIT, "Fit") { showFitMenu(it) })
         bar.addView(iconButton(Icon.PDF, "Insert PDF") { pickPdf.launch(arrayOf("application/pdf")) })
         bar.addView(iconButton(Icon.EXPORT, "Export as PDF") { exportPdf.launch(titleView.text.toString() + ".pdf") })
         liveButton = iconButton(Icon.LIVE, "Live") { showLivePanel() }.also { bar.addView(it) }
@@ -1676,6 +1675,7 @@ class EditorActivity : ComponentActivity(), Live.Source {
         bar.addView(iconButton(Icon.PASTE, "Paste image", small = true) { pasteFromClipboard() })
         bar.addView(iconButton(Icon.UNDO, "Undo", small = true) { doUndo() })
         bar.addView(iconButton(Icon.REDO, "Redo", small = true) { doRedo() })
+        bar.addView(iconButton(Icon.FIT, "Fit", small = true) { showFitMenu(it) })
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         exitFullscreen = iconButton(Icon.FULLSCREEN_EXIT, "Exit fullscreen", small = true) { setFullscreen(false) }
         bar.addView(exitFullscreen)
