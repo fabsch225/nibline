@@ -213,6 +213,7 @@ class EditorDeviceTest {
         assertNull("no Add page button", device.findObject(By.desc("Add page")))
         device.findObject(By.desc("More")).click(); SystemClock.sleep(500)
         assertNull("no menu entry to add pages", device.findObject(By.textContains("pages to this note")))
+        assertNull("no PDF import on a whiteboard", device.findObject(By.text("Insert PDF…")))
         device.pressBack()
         s.close()
     }

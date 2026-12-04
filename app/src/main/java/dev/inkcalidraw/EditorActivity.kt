@@ -1741,7 +1741,7 @@ class EditorActivity : ComponentActivity(), Live.Source {
                 menu.add(if (meta.orientation == PageOrientation.PORTRAIT) "New pages: landscape" else "New pages: portrait")
             }
             menu.add(if (fullscreen) "Exit fullscreen" else "Fullscreen")
-            menu.add("Insert PDF…")
+            if (meta.paged) menu.add("Insert PDF…") // a PDF becomes pages, which only page notes have
             menu.add("Export as PDF…")
             setOnMenuItemClickListener {
                 val t = it.title.toString()
